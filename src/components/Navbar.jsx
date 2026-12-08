@@ -2,14 +2,21 @@ import { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { Search, ShoppingBag, ChevronDown, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ANNOUNCEMENTS } from '../data/content';
 import { CURRENCIES } from '../data/products';
 import { useStore } from '../context/StoreContext';
 import './Navbar.css';
 
 export default function Navbar() {
-  const { currency, setCurrency, cartCount, setIsCartOpen, setIsSearchOpen } =
-    useStore();
+  const {
+    lang,
+    setLang,
+    t,
+    currency,
+    setCurrency,
+    cartCount,
+    setIsCartOpen,
+    setIsSearchOpen,
+  } = useStore();
   const [mobileOpen, setMobileOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
@@ -27,7 +34,11 @@ export default function Navbar() {
     }
   };
 
-  const marqueeItems = [...ANNOUNCEMENTS, ...ANNOUNCEMENTS, ...ANNOUNCEMENTS];
+  const marqueeItems = [
+    ...t.announcements,
+    ...t.announcements,
+    ...t.announcements,
+  ];
 
   return (
     <>
@@ -48,17 +59,17 @@ export default function Navbar() {
         <div className="navbar__inner container-pad">
           <nav className="navbar__links" aria-label="Main navigation">
             <Link to="/shop" className="navbar__link">
-              SHOP
+              {t.nav.shop}
             </Link>
             <a
               href="/#sale"
               className="navbar__link"
               onClick={(e) => handleHashLink(e, 'sale')}
             >
-              SALE
+              {t.nav.sale}
             </a>
             <Link to="/ourstory" className="navbar__link">
-              OUR STORY
+              {t.nav.ourStory}
             </Link>
           </nav>
 
@@ -76,24 +87,51 @@ export default function Navbar() {
             className="navbar__logo"
             onClick={() => setMobileOpen(false)}
           >
-            VALLERIA
+            {t.brandName}
           </Link>
 
           <div className="navbar__controls">
+            <div
+              className="navbar__lang-toggle navbar__lang-toggle--desktop"
+              role="group"
+              aria-label="Language switcher"
+            >
+              <button
+                type="button"
+                className={`navbar__lang-btn ${
+                  lang === 'sq' ? 'navbar__lang-btn--active' : ''
+                }`}
+                onClick={() => setLang('sq')}
+              >
+                SQ
+              </button>
+              <button
+                type="button"
+                className={`navbar__lang-btn ${
+                  lang === 'en' ? 'navbar__lang-btn--active' : ''
+                }`}
+                onClick={() => setLang('en')}
+              >
+                EN
+              </button>
+            </div>
+
             <div className="navbar__currency-wrap">
               <select
+                id="desktop-currency"
+                name="currency"
                 aria-label="Currency selector"
                 className="navbar__currency"
-                value={currency.label}
+                value={currency.code}
                 onChange={(e) => {
                   const found = CURRENCIES.find(
-                    (c) => c.label === e.target.value
+                    (c) => c.code === e.target.value
                   );
                   if (found) setCurrency(found);
                 }}
               >
                 {CURRENCIES.map((c) => (
-                  <option key={c.label} value={c.label}>
+                  <option key={c.code} value={c.code}>
                     {c.code} {c.symbol}
                   </option>
                 ))}
@@ -132,34 +170,84 @@ export default function Navbar() {
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.2 }}
           >
-            <Link
-              to="/shop"
-              className="navbar__mobile-link"
-              onClick={() => setMobileOpen(false)}
-            >
-              SHOP
-            </Link>
-            <a
-              href="/#sale"
-              className="navbar__mobile-link"
-              onClick={(e) => handleHashLink(e, 'sale')}
-            >
-              SALE
-            </a>
-            <Link
-              to="/ourstory"
-              className="navbar__mobile-link"
-              onClick={() => setMobileOpen(false)}
-            >
-              OUR STORY
-            </Link>
-            <Link
-              to="/contact"
-              className="navbar__mobile-link"
-              onClick={() => setMobileOpen(false)}
-            >
-              CONTACT
-            </Link>
+            <div className="navbar__mobile-links">
+              <Link
+                to="/shop"
+                className="navbar__mobile-link"
+                onClick={() => setMobileOpen(false)}
+              >
+                {t.nav.shop}
+              </Link>
+              <a
+                href="/#sale"
+                className="navbar__mobile-link"
+                onClick={(e) => handleHashLink(e, 'sale')}
+              >
+                {t.nav.sale}
+              </a>
+              <Link
+                to="/ourstory"
+                className="navbar__mobile-link"
+                onClick={() => setMobileOpen(false)}
+              >
+                {t.nav.ourStory}
+              </Link>
+              <Link
+                to="/contact"
+                className="navbar__mobile-link"
+                onClick={() => setMobileOpen(false)}
+              >
+                {t.nav.contact}
+              </Link>
+            </div>
+
+            <div className="navbar__mobile-footer">
+              <div className="navbar__mobile-row">
+                <span>Language / Gjuha</span>
+                <div className="navbar__lang-toggle">
+                  <button
+                    type="button"
+                    className={`navbar__lang-btn ${
+                      lang === 'sq' ? 'navbar__lang-btn--active' : ''
+                    }`}
+                    onClick={() => setLang('sq')}
+                  >
+                    SQ
+                  </button>
+                  <button
+                    type="button"
+                    className={`navbar__lang-btn ${
+                      lang === 'en' ? 'navbar__lang-btn--active' : ''
+                    }`}
+                    onClick={() => setLang('en')}
+                  >
+                    EN
+                  </button>
+                </div>
+              </div>
+
+              <div className="navbar__mobile-row">
+                <label htmlFor="mobile-currency">Currency / Monedha</label>
+                <select
+                  id="mobile-currency"
+                  name="mobile-currency"
+                  className="navbar__currency"
+                  value={currency.code}
+                  onChange={(e) => {
+                    const found = CURRENCIES.find(
+                      (c) => c.code === e.target.value
+                    );
+                    if (found) setCurrency(found);
+                  }}
+                >
+                  {CURRENCIES.map((c) => (
+                    <option key={c.code} value={c.code}>
+                      {c.code} {c.symbol}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
