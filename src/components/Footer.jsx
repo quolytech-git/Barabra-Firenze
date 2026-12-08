@@ -224,19 +224,20 @@ export default function Footer() {
 
         <div className="footer-wordmark" aria-label={t.brandName}>
           <svg
-            viewBox="0 0 1200 112"
+            viewBox="0 0 1200 84"
             className="footer-wordmark__svg"
             role="img"
             aria-label={t.brandName}
           >
             <text
               x="50%"
-              y="92"
+              y="68"
               textAnchor="middle"
               fill="currentColor"
               fontFamily="var(--font-display)"
-              fontSize="106"
-              letterSpacing="-2"
+              fontSize="64"
+              textLength="1180"
+              lengthAdjust="spacingAndGlyphs"
             >
               BARBARA FIRENZE
             </text>

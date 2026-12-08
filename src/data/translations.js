@@ -297,7 +297,7 @@ export const TRANSLATIONS = {
     },
     footer: {
       newsletterTitle1: 'JI GJITHMONË',
-      newsletterTitle2: 'NË HINDJE',
+      newsletterTitle2: 'NË LIDHJE',
       newsletterTitle3: 'ME NE',
       newsletterDesc:
         'Prurje të reja nga Rruga Hoxha Tahsim, koleksione sezonale dhe tapeta të reja.',

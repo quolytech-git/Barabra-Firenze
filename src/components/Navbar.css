@@ -160,10 +160,10 @@
   top: 96px;
   background-color: var(--bg-page);
   z-index: 49;
-  padding: 28px var(--container-pad);
+  padding: 20px var(--container-pad) 32px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 24px;
   border-top: 1px solid var(--border-light);
   overflow-y: auto;
@@ -172,12 +172,12 @@
 .navbar__mobile-links {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 14px;
 }
 
 .navbar__mobile-link {
   font-family: var(--font-display);
-  font-size: 26px;
+  font-size: 22px;
   text-transform: uppercase;
 }
 
@@ -218,5 +218,12 @@
 @media (max-width: 440px) {
   .navbar__lang-toggle--desktop {
     display: none;
+  }
+  .navbar__logo {
+    font-size: 12.5px;
+    letter-spacing: 0;
+  }
+  .navbar__controls {
+    gap: 8px;
   }
 }
