@@ -4,11 +4,13 @@ import { ArrowRight } from 'lucide-react';
 import { useScroll, useMotionValueEvent } from 'framer-motion';
 import { PRODUCTS } from '../data/products';
 import { MEDIA } from '../data/content';
+import { useStore } from '../context/StoreContext';
 import ProductCard from './ProductCard';
 import './Sections.css';
 import './NewArrivalsSection.css';
 
 export default function NewArrivalsSection() {
+  const { t } = useStore();
   const sectionRef = useRef(null);
   const [activeLook, setActiveLook] = useState(0);
 
@@ -31,11 +33,11 @@ export default function NewArrivalsSection() {
     >
       <div className="section-header">
         <div className="section-header__left">
-          <h2 className="section-header__title">FRESH FROM STUDIO</h2>
-          <span className="section-header__subtitle">JUST FINISHED</span>
+          <h2 className="section-header__title">{t.sections.newTitle}</h2>
+          <span className="section-header__subtitle">{t.sections.newSub}</span>
         </div>
         <Link to="/shop" className="section-header__link">
-          SEE ALL <ArrowRight size={14} />
+          {t.sections.seeAll} <ArrowRight size={14} />
         </Link>
       </div>
 
@@ -43,13 +45,13 @@ export default function NewArrivalsSection() {
         <div className="new-arrivals__sticky">
           <img
             src={MEDIA.stickyLook1}
-            alt="Valleria studio editorial look 1"
+            alt="Barbara Firenze Tirana lookbook 1"
             className="new-arrivals__editorial-img"
             style={{ opacity: activeLook === 0 ? 1 : 0 }}
           />
           <img
             src={MEDIA.stickyLook2}
-            alt="Valleria studio editorial look 2"
+            alt="Barbara Firenze Tirana lookbook 2"
             className="new-arrivals__editorial-img"
             style={{ opacity: activeLook === 1 ? 1 : 0 }}
           />

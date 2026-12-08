@@ -1,9 +1,12 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { MEDIA } from '../data/content';
+import { useStore } from '../context/StoreContext';
 import './Sections.css';
 
 export default function HeroSection() {
+  const { t } = useStore();
+
   const scrollToNewArrivals = (e) => {
     e.preventDefault();
     document
@@ -15,7 +18,7 @@ export default function HeroSection() {
     <section className="hero" aria-label="Hero">
       <motion.img
         src={MEDIA.heroBg}
-        alt="Woman holding black leather Valleria shoulder bag in a field"
+        alt="Barbara Firenze Tirana seasonal editorial"
         className="hero__bg"
         initial={{ scale: 1.06 }}
         animate={{ scale: 1 }}
@@ -30,9 +33,9 @@ export default function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
         >
-          CARRY YOUR
+          {t.hero.line1}
           <br />
-          STORY
+          {t.hero.line2}
         </motion.h1>
 
         <motion.div
@@ -42,14 +45,14 @@ export default function HeroSection() {
           transition={{ duration: 0.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
         >
           <Link to="/shop" className="hero__btn hero__btn--primary">
-            SHOP THE COLLECTION
+            {t.hero.ctaPrimary}
           </Link>
           <a
             href="#newarrivals"
             onClick={scrollToNewArrivals}
             className="hero__btn hero__btn--secondary"
           >
-            NEW ARRIVALS
+            {t.hero.ctaSecondary}
           </a>
         </motion.div>
       </div>

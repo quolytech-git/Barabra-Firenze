@@ -8,8 +8,10 @@ import './Overlays.css';
 
 export default function CartDrawer() {
   const {
+    lang,
+    t,
     cart,
-    cartSubtotalUSD,
+    cartSubtotalEUR,
     currency,
     isCartOpen,
     setIsCartOpen,
@@ -44,12 +46,16 @@ export default function CartDrawer() {
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
-            transition={{ type: 'tween', duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            transition={{
+              type: 'tween',
+              duration: 0.28,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             onClick={(e) => e.stopPropagation()}
             aria-label="Shopping cart"
           >
             <div className="cart-drawer__header">
-              <span className="cart-drawer__title">YOUR CART</span>
+              <span className="cart-drawer__title">{t.overlays.yourCart}</span>
               <button
                 type="button"
                 aria-label="Close cart"
@@ -61,7 +67,7 @@ export default function CartDrawer() {
 
             {cart.length === 0 ? (
               <div className="cart-drawer__empty">
-                <p>Your cart is empty</p>
+                <p>{t.overlays.emptyCart}</p>
                 <button
                   type="button"
                   className="btn-solid-black"
@@ -71,7 +77,7 @@ export default function CartDrawer() {
                     navigate('/shop');
                   }}
                 >
-                  SHOP COLLECTION
+                  {t.overlays.shopCollection}
                 </button>
               </div>
             ) : (
@@ -84,24 +90,24 @@ export default function CartDrawer() {
                     >
                       <img
                         src={item.product.image}
-                        alt={item.product.name}
+                        alt={item.product.name[lang]}
                         className="cart-drawer__img"
                       />
                       <div className="cart-drawer__info">
                         <div className="cart-drawer__top">
                           <div>
                             <div className="cart-drawer__name">
-                              {item.product.name}
+                              {item.product.name[lang]}
                             </div>
                             {item.personalization && (
                               <div className="cart-drawer__pers">
-                                Monogram: {item.personalization}
+                                {t.overlays.notePrefix}: {item.personalization}
                               </div>
                             )}
                           </div>
                           <button
                             type="button"
-                            aria-label={`Remove ${item.product.name}`}
+                            aria-label={`Remove ${item.product.name[lang]}`}
                             onClick={() => removeFromCart(idx)}
                           >
                             <X size={15} />
@@ -128,7 +134,7 @@ export default function CartDrawer() {
                           </div>
                           <span style={{ fontSize: 13, fontWeight: 500 }}>
                             {formatPrice(
-                              item.product.priceUSD * item.qty,
+                              item.product.priceEUR * item.qty,
                               currency
                             )}
                           </span>
@@ -140,15 +146,15 @@ export default function CartDrawer() {
 
                 <div className="cart-drawer__footer">
                   <div className="cart-drawer__subtotal">
-                    <span>SUBTOTAL</span>
-                    <span>{formatPrice(cartSubtotalUSD, currency)}</span>
+                    <span>{t.overlays.subtotal}</span>
+                    <span>{formatPrice(cartSubtotalEUR, currency)}</span>
                   </div>
                   <button
                     type="button"
                     className="btn-solid-black"
                     onClick={() => setCheckedOut(true)}
                   >
-                    {checkedOut ? 'ORDER REQUEST RECEIVED' : 'CHECKOUT'}
+                    {checkedOut ? t.overlays.orderSent : t.overlays.checkout}
                   </button>
                 </div>
               </>

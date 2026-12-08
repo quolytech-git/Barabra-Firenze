@@ -5,7 +5,7 @@ import { useStore } from '../context/StoreContext';
 import './ProductCard.css';
 
 export default function ProductCard({ product, index = 0 }) {
-  const { currency } = useStore();
+  const { lang, currency } = useStore();
 
   return (
     <motion.div
@@ -26,13 +26,13 @@ export default function ProductCard({ product, index = 0 }) {
         <div className="product-card__media">
           <img
             src={product.image}
-            alt={product.name}
+            alt={product.name[lang]}
             loading="lazy"
             className="product-card__img product-card__img--primary"
           />
           <img
             src={product.hoverImage || product.image}
-            alt={`${product.name} alternate view`}
+            alt={`${product.name[lang]} alternate view`}
             loading="lazy"
             className="product-card__img product-card__img--hover"
           />
@@ -40,11 +40,13 @@ export default function ProductCard({ product, index = 0 }) {
 
         <div className="product-card__meta">
           <div>
-            <div className="product-card__category">{product.category}</div>
-            <div className="product-card__name">{product.name}</div>
+            <div className="product-card__category">
+              {product.category[lang]}
+            </div>
+            <div className="product-card__name">{product.name[lang]}</div>
           </div>
           <div className="product-card__price">
-            {formatPrice(product.priceUSD, currency)}
+            {formatPrice(product.priceEUR, currency)}
           </div>
         </div>
       </Link>

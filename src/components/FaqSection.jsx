@@ -1,25 +1,26 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Plus, Minus } from 'lucide-react';
-import { FAQS } from '../data/content';
+import { useStore } from '../context/StoreContext';
 import './FaqSection.css';
 
 export default function FaqSection() {
-  const [openId, setOpenId] = useState(FAQS[0].id);
+  const { t } = useStore();
+  const [openId, setOpenId] = useState(t.faqs[0].id);
 
   return (
     <section id="faq" className="faq-section">
       <div className="faq-section__inner container-pad">
         <h2 className="faq-section__title">
-          YOUR
+          {t.sections.faqTitleLine1}
           <br />
-          QUESTIONS,
+          {t.sections.faqTitleLine2}
           <br />
-          ANSWERED.
+          {t.sections.faqTitleLine3}
         </h2>
 
         <div className="faq-list">
-          {FAQS.map((item) => {
+          {t.faqs.map((item) => {
             const isOpen = openId === item.id;
             return (
               <div

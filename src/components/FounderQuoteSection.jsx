@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { FOUNDER_QUOTE, MEDIA } from '../data/content';
+import { MEDIA } from '../data/content';
+import { useStore } from '../context/StoreContext';
 import './FounderQuoteSection.css';
 
 function RevealChar({ char, progress, range }) {
@@ -9,20 +10,21 @@ function RevealChar({ char, progress, range }) {
 }
 
 export default function FounderQuoteSection() {
+  const { t } = useStore();
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start 0.82', 'center 0.35'],
   });
 
-  const chars = FOUNDER_QUOTE.split('');
+  const chars = t.founderQuote.split('');
   const total = chars.length;
 
   return (
     <section
       ref={containerRef}
       className="founder-quote container-pad"
-      aria-label="Founder quote"
+      aria-label="Boutique quote"
     >
       <div className="founder-quote__left">
         <p className="founder-quote__text">
@@ -42,7 +44,7 @@ export default function FounderQuoteSection() {
 
         <img
           src={MEDIA.keraSignature}
-          alt="Kera signature"
+          alt="Barbara Firenze signature"
           className="founder-quote__signature"
           loading="lazy"
         />
@@ -52,12 +54,14 @@ export default function FounderQuoteSection() {
         <div className="founder-quote__portrait-wrap">
           <img
             src={MEDIA.atelierPortrait}
-            alt="Kera in the atelier"
+            alt="Barbara Firenze boutique"
             className="founder-quote__portrait"
             loading="lazy"
           />
         </div>
-        <span className="founder-quote__caption">Kera . In the atelier</span>
+        <span className="founder-quote__caption">
+          {t.sections.atelierCaption}
+        </span>
       </div>
     </section>
   );

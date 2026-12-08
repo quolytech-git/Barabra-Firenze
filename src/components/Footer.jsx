@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { MEDIA } from '../data/content';
+import { BUSINESS_INFO, MEDIA } from '../data/content';
+import { useStore } from '../context/StoreContext';
 import './Footer.css';
 
 export default function Footer() {
+  const { t } = useStore();
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
   const navigate = useNavigate();
@@ -33,7 +35,7 @@ export default function Footer() {
       <div id="newsletter" className="footer-newsletter">
         <img
           src={MEDIA.newsletterFarmhouse}
-          alt="White farmhouse in a green field"
+          alt="Barbara Firenze Tirana"
           className="footer-newsletter__bg"
           loading="lazy"
         />
@@ -42,35 +44,35 @@ export default function Footer() {
         <div className="footer-newsletter__inner container-pad">
           <div>
             <h2 className="footer-newsletter__title">
-              FROM OUR
+              {t.footer.newsletterTitle1}
               <br />
-              HANDS TO
+              {t.footer.newsletterTitle2}
               <br />
-              YOURS
+              {t.footer.newsletterTitle3}
             </h2>
-            <p className="footer-newsletter__desc">
-              New pieces, restocks and the occasional studio note. No spam, ever.
-            </p>
+            <p className="footer-newsletter__desc">{t.footer.newsletterDesc}</p>
           </div>
 
           <div className="footer-newsletter__form-wrap">
             <form className="footer-newsletter__form" onSubmit={handleSubmit}>
               <input
+                id="newsletter-email"
+                name="email"
                 type="email"
                 required
-                placeholder="jane@gmail.com"
+                placeholder={t.footer.emailPlaceholder}
                 aria-label="Email address"
                 className="footer-newsletter__input"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
               <button type="submit" className="footer-newsletter__btn">
-                {subscribed ? 'SUBSCRIBED' : 'SUBSCRIBE'}
+                {subscribed ? t.footer.subscribed : t.footer.subscribe}
               </button>
             </form>
             <p className="footer-newsletter__note">
-              By signing up, you agree to our{' '}
-              <Link to="/legal/privacy-policy">Privacy Policy</Link>.
+              {t.footer.privacyPrefix}{' '}
+              <Link to="/legal/privacy-policy">{t.footer.privacyLink}</Link>.
             </p>
           </div>
         </div>
@@ -79,18 +81,16 @@ export default function Footer() {
       <div className="site-footer container-pad">
         <div className="footer-grid">
           <div>
-            <div className="footer-col__heading">Valleria</div>
-            <p className="footer-col__brand-copy">
-              HANDMADE PREMIUM BAGS - SINCE 1928.
-            </p>
+            <div className="footer-col__heading">{BUSINESS_INFO.name}</div>
+            <p className="footer-col__brand-copy">{t.footer.brandTagline}</p>
           </div>
 
           <div>
-            <div className="footer-col__heading">Shop</div>
+            <div className="footer-col__heading">{t.footer.colShop}</div>
             <ul className="footer-col__links">
               <li>
                 <Link to="/shop" className="footer-col__link">
-                  SHOP
+                  {t.nav.shop}
                 </Link>
               </li>
               <li>
@@ -99,7 +99,7 @@ export default function Footer() {
                   className="footer-col__link"
                   onClick={(e) => handleHashLink(e, 'bestseller')}
                 >
-                  BEST SELLERS
+                  {t.sections.bestTitle}
                 </a>
               </li>
               <li>
@@ -108,7 +108,7 @@ export default function Footer() {
                   className="footer-col__link"
                   onClick={(e) => handleHashLink(e, 'newarrivals')}
                 >
-                  NEW ARRIVALS
+                  {t.hero.ctaSecondary}
                 </a>
               </li>
               <li>
@@ -117,33 +117,33 @@ export default function Footer() {
                   className="footer-col__link"
                   onClick={(e) => handleHashLink(e, 'sale')}
                 >
-                  SALE
+                  {t.nav.sale}
                 </a>
               </li>
             </ul>
           </div>
 
           <div>
-            <div className="footer-col__heading">House</div>
+            <div className="footer-col__heading">{t.footer.colHouse}</div>
             <ul className="footer-col__links">
               <li>
                 <Link to="/ourstory" className="footer-col__link">
-                  OUR STORY
+                  {t.nav.ourStory}
                 </Link>
               </li>
               <li>
                 <Link to="/contact" className="footer-col__link">
-                  CONTACT US
+                  {t.nav.contact}
                 </Link>
               </li>
               <li>
                 <Link to="/legal/shipping" className="footer-col__link">
-                  SHIPPING
+                  {t.footer.shipping}
                 </Link>
               </li>
               <li>
                 <Link to="/legal/returns" className="footer-col__link">
-                  RETURNS
+                  {t.footer.returns}
                 </Link>
               </li>
               <li>
@@ -152,28 +152,28 @@ export default function Footer() {
                   className="footer-col__link"
                   onClick={(e) => handleHashLink(e, 'faq')}
                 >
-                  FAQ
+                  {t.footer.faq}
                 </a>
               </li>
             </ul>
           </div>
 
           <div>
-            <div className="footer-col__heading">Social</div>
+            <div className="footer-col__heading">{t.footer.colSocial}</div>
             <ul className="footer-col__links">
               <li>
                 <a
-                  href="https://instagram.com"
+                  href={BUSINESS_INFO.instagramUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="footer-col__link"
                 >
-                  INSTAGRAM
+                  INSTAGRAM ({BUSINESS_INFO.handle})
                 </a>
               </li>
               <li>
                 <a
-                  href="https://facebook.com"
+                  href={BUSINESS_INFO.facebookUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="footer-col__link"
@@ -183,50 +183,71 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="https://x.com"
+                  href={BUSINESS_INFO.whatsappUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="footer-col__link"
                 >
-                  X (TWITTER)
+                  WHATSAPP
                 </a>
               </li>
             </ul>
           </div>
 
           <div>
-            <div className="footer-col__heading">Support</div>
+            <div className="footer-col__heading">{t.footer.colSupport}</div>
             <ul className="footer-col__links">
-              <li className="footer-col__link">WE ARE HERE M-F. 9AM - 5PM CET.</li>
+              <li className="footer-col__link">{t.footer.hours}</li>
               <li>
-                <a href="tel:+49123128790432" className="footer-col__link">
-                  +49 123128790432
+                <a href="tel:+355676053852" className="footer-col__link">
+                  {BUSINESS_INFO.primaryPhone}
                 </a>
               </li>
               <li>
-                <a
-                  href="mailto:support@valleria.com"
-                  className="footer-col__link"
-                >
-                  SUPPORT@VALLERIA.COM
+                <a href="tel:+355699889209" className="footer-col__link">
+                  {BUSINESS_INFO.secondaryPhone}
+                </a>
+              </li>
+              <li>
+                <a href="tel:+355693889693" className="footer-col__link">
+                  {BUSINESS_INFO.directoryPhone}
                 </a>
               </li>
               <li>
                 <Link to="/404" className="footer-col__link">
-                  404 PAGE
+                  {t.footer.notFound}
                 </Link>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="footer-wordmark">VALLERIA</div>
+        <div className="footer-wordmark" aria-label={t.brandName}>
+          <svg
+            viewBox="0 0 1200 112"
+            className="footer-wordmark__svg"
+            role="img"
+            aria-label={t.brandName}
+          >
+            <text
+              x="50%"
+              y="92"
+              textAnchor="middle"
+              fill="currentColor"
+              fontFamily="var(--font-display)"
+              fontSize="106"
+              letterSpacing="-2"
+            >
+              BARBARA FIRENZE
+            </text>
+          </svg>
+        </div>
 
         <div className="footer-bottom">
-          <span>© VALLERIA 2026 - ALL RIGHTS RESERVED</span>
+          <span>{t.footer.copyright}</span>
           <div className="footer-bottom__links">
-            <Link to="/legal/privacy-policy">PRIVACY POLICY</Link>
-            <Link to="/legal/terms-and-conditions">TERMS &amp; CONDITIONS</Link>
+            <Link to="/legal/privacy-policy">{t.footer.privacyLink}</Link>
+            <Link to="/legal/terms-and-conditions">{t.footer.terms}</Link>
           </div>
         </div>
       </div>

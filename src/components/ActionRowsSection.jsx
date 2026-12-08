@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { ACTION_ROWS } from '../data/content';
+import { BUSINESS_INFO, MEDIA, PHILOSOPHY_IMAGES } from '../data/content';
+import { useStore } from '../context/StoreContext';
 import './ActionRowsSection.css';
 
 function ActionRowItem({ row }) {
@@ -73,30 +74,42 @@ function ActionRowItem({ row }) {
     );
   }
 
-  if (row.href.startsWith('#')) {
-    return (
-      <a
-        href={row.href}
-        onClick={(e) => {
-          e.preventDefault();
-          document
-            .getElementById(row.href.slice(1))
-            ?.scrollIntoView({ behavior: 'smooth' });
-        }}
-      >
-        {inner}
-      </a>
-    );
-  }
-
   return <Link to={row.href}>{inner}</Link>;
 }
 
 export default function ActionRowsSection() {
+  const { t } = useStore();
+
+  const rows = [
+    {
+      id: 'whatsapp',
+      label: t.actionRows.join,
+      href: BUSINESS_INFO.whatsappUrl,
+      external: true,
+      previewImage: MEDIA.actionPreviewImage,
+      previewVideo: MEDIA.actionPreviewVideo,
+    },
+    {
+      id: 'instagram',
+      label: t.actionRows.follow,
+      href: BUSINESS_INFO.instagramUrl,
+      external: true,
+      previewImage: PHILOSOPHY_IMAGES[0],
+      previewVideo: MEDIA.actionPreviewVideo,
+    },
+    {
+      id: 'visit',
+      label: t.actionRows.visit,
+      href: '/contact',
+      previewImage: PHILOSOPHY_IMAGES[1],
+      previewVideo: MEDIA.actionPreviewVideo,
+    },
+  ];
+
   return (
     <section className="action-rows container-pad" aria-label="Quick actions">
       <div className="action-rows__list">
-        {ACTION_ROWS.map((row) => (
+        {rows.map((row) => (
           <ActionRowItem key={row.id} row={row} />
         ))}
       </div>

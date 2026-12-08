@@ -7,7 +7,7 @@ import { useStore } from '../context/StoreContext';
 import './Overlays.css';
 
 export default function SearchModal() {
-  const { isSearchOpen, setIsSearchOpen, currency } = useStore();
+  const { lang, t, isSearchOpen, setIsSearchOpen, currency } = useStore();
   const [query, setQuery] = useState('');
   const navigate = useNavigate();
 
@@ -22,11 +22,15 @@ export default function SearchModal() {
   }, [isSearchOpen, setIsSearchOpen]);
 
   const filtered = query.trim()
-    ? PRODUCTS.filter(
-        (p) =>
-          p.name.toLowerCase().includes(query.toLowerCase()) ||
-          p.category.toLowerCase().includes(query.toLowerCase())
-      )
+    ? PRODUCTS.filter((p) => {
+        const q = query.toLowerCase();
+        return (
+          p.name[lang].toLowerCase().includes(q) ||
+          p.name.en.toLowerCase().includes(q) ||
+          p.name.sq.toLowerCase().includes(q) ||
+          p.category[lang].toLowerCase().includes(q)
+        );
+      })
     : PRODUCTS.slice(0, 5);
 
   const handleSelect = (slug) => {
@@ -59,9 +63,11 @@ export default function SearchModal() {
             <div className="search-modal__input-row">
               <Search size={18} />
               <input
+                id="search-modal-input"
+                name="search"
                 type="text"
                 className="search-modal__input"
-                placeholder="Search..."
+                placeholder={t.overlays.searchPlaceholder}
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
@@ -78,7 +84,7 @@ export default function SearchModal() {
             <div className="search-modal__results">
               {filtered.length === 0 ? (
                 <div className="search-modal__empty">
-                  No pieces found matching &ldquo;{query}&rdquo;.
+                  {t.overlays.noResults} &ldquo;{query}&rdquo;.
                 </div>
               ) : (
                 filtered.map((product) => (
@@ -90,15 +96,22 @@ export default function SearchModal() {
                   >
                     <img
                       src={product.image}
-                      alt={product.name}
+                      alt={product.name[lang]}
                       className="search-modal__thumb"
                     />
-                    <div className="search-modal__meta" style={{ textAlign: 'left' }}>
-                      <div className="search-modal__name">{product.name}</div>
-                      <div className="search-modal__cat">{product.category}</div>
+                    <div
+                      className="search-modal__meta"
+                      style={{ textAlign: 'left' }}
+                    >
+                      <div className="search-modal__name">
+                        {product.name[lang]}
+                      </div>
+                      <div className="search-modal__cat">
+                        {product.category[lang]}
+                      </div>
                     </div>
                     <div className="search-modal__price">
-                      {formatPrice(product.priceUSD, currency)}
+                      {formatPrice(product.priceEUR, currency)}
                     </div>
                   </button>
                 ))

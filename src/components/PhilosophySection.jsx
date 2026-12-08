@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { PHILOSOPHY_CARDS } from '../data/content';
+import { PHILOSOPHY_IMAGES } from '../data/content';
+import { useStore } from '../context/StoreContext';
 import './PhilosophySection.css';
 
-function PhilosophyCard({ card, delay = 0 }) {
+function PhilosophyCard({ card, image, delay = 0 }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}
@@ -14,7 +15,7 @@ function PhilosophyCard({ card, delay = 0 }) {
       <Link to="/ourstory" className="philosophy__card" data-cursor="read">
         <div className="philosophy__media">
           <img
-            src={card.image}
+            src={image}
             alt={card.title}
             loading="lazy"
             className="philosophy__img"
@@ -34,20 +35,31 @@ function PhilosophyCard({ card, delay = 0 }) {
 }
 
 export default function PhilosophySection() {
-  const row1 = PHILOSOPHY_CARDS.slice(0, 2);
-  const row2 = PHILOSOPHY_CARDS.slice(2, 4);
+  const { t } = useStore();
+  const row1 = t.philosophy.slice(0, 2);
+  const row2 = t.philosophy.slice(2, 4);
 
   return (
     <section className="philosophy container-pad" aria-label="Brand philosophy">
       <div className="philosophy__row philosophy__row--narrow-wide">
         {row1.map((card, i) => (
-          <PhilosophyCard key={card.id} card={card} delay={i * 0.08} />
+          <PhilosophyCard
+            key={card.id}
+            card={card}
+            image={PHILOSOPHY_IMAGES[i]}
+            delay={i * 0.08}
+          />
         ))}
       </div>
 
       <div className="philosophy__row philosophy__row--wide-narrow">
         {row2.map((card, i) => (
-          <PhilosophyCard key={card.id} card={card} delay={i * 0.08} />
+          <PhilosophyCard
+            key={card.id}
+            card={card}
+            image={PHILOSOPHY_IMAGES[i + 2]}
+            delay={i * 0.08}
+          />
         ))}
       </div>
     </section>
