@@ -88,6 +88,14 @@
     grid-template-columns: 1fr;
   }
   .philosophy__media {
-    height: 380px;
+    height: 320px;
+  }
+  .philosophy__content {
+    align-items: center;
+    text-align: center;
+    padding-top: 16px;
+  }
+  .philosophy__title {
+    font-size: clamp(20px, 6.2vw, 26px);
   }
 }

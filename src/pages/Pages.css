@@ -657,4 +657,22 @@
   .order-success__actions {
     grid-template-columns: 1fr;
   }
+  .story-hero__content {
+    text-align: center;
+    width: 100%;
+  }
+  .story-hero__title {
+    font-size: clamp(28px, 8.2vw, 44px);
+  }
+  .pdp__info {
+    align-items: center;
+    text-align: center;
+  }
+  .pdp__actions {
+    width: 100%;
+  }
+  .pdp__bullets {
+    width: 100%;
+    text-align: left;
+  }
 }

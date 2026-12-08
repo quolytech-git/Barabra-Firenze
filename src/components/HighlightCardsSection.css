@@ -67,6 +67,14 @@
     grid-template-columns: 1fr;
   }
   .highlight-card {
-    min-height: 170px;
+    min-height: auto;
+    padding: 24px 20px;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+  .highlight-card__title {
+    margin-top: 8px;
+    margin-bottom: 8px;
   }
 }

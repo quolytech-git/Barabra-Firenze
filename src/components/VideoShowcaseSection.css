@@ -98,8 +98,16 @@
   .video-showcase__box {
     grid-template-columns: 1fr;
   }
+  .video-showcase__copy {
+    align-items: center;
+    text-align: center;
+    padding: 28px 20px;
+  }
+  .video-showcase__title {
+    font-size: clamp(24px, 7.2vw, 36px);
+  }
   .video-showcase__media {
-    min-height: 320px;
-    max-height: 420px;
+    min-height: 300px;
+    max-height: 380px;
   }
 }

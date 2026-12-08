@@ -58,4 +58,12 @@
   .founder-quote {
     grid-template-columns: 1fr;
   }
+  .founder-quote__left {
+    align-items: center;
+    text-align: center;
+  }
+  .founder-quote__text {
+    font-size: clamp(18px, 4.8vw, 24px);
+    line-height: 1.48;
+  }
 }
