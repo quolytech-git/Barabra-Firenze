@@ -6,6 +6,7 @@ import CustomCursor from './components/CustomCursor';
 import Navbar from './components/Navbar';
 import SearchModal from './components/SearchModal';
 import CartDrawer from './components/CartDrawer';
+import ContactWidget from './components/ContactWidget';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
 import ShopPage from './pages/ShopPage';
@@ -63,6 +64,7 @@ export default function App() {
         </Routes>
 
         <Footer />
+        <ContactWidget />
       </StoreProvider>
     </BrowserRouter>
   );
