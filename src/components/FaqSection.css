@@ -74,7 +74,7 @@
   }
   .faq-section__title {
     text-align: center;
-    font-size: clamp(24px, 7.2vw, 38px);
+    font-size: clamp(20px, 5.8vw, 34px);
   }
   .faq-item__trigger {
     padding: 18px 14px;

@@ -236,12 +236,16 @@
   }
 }
 
-@media (max-width: 440px) {
+@media (max-width: 480px) {
+  .navbar__inner {
+    grid-template-columns: 36px 1fr auto;
+    gap: 6px;
+  }
   .navbar__lang-toggle--desktop {
     display: none;
   }
   .navbar__logo {
-    font-size: 12.5px;
+    font-size: clamp(11px, 3.3vw, 14px);
     letter-spacing: 0;
   }
   .navbar__controls {

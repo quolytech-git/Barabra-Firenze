@@ -96,6 +96,6 @@
     padding-top: 16px;
   }
   .philosophy__title {
-    font-size: clamp(20px, 6.2vw, 26px);
+    font-size: clamp(18px, 5.2vw, 24px);
   }
 }
