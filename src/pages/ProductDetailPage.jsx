@@ -6,17 +6,17 @@ import './Pages.css';
 
 export default function ProductDetailPage() {
   const { slug } = useParams();
-  const { currency, addToCart } = useStore();
+  const { lang, t, currency, addToCart } = useStore();
   const product = PRODUCTS.find((p) => p.slug === slug);
 
   const [activeImage, setActiveImage] = useState(0);
   const [showPersonalize, setShowPersonalize] = useState(false);
-  const [monogram, setMonogram] = useState('');
+  const [note, setNote] = useState('');
 
   useEffect(() => {
     setActiveImage(0);
     setShowPersonalize(false);
-    setMonogram('');
+    setNote('');
     window.scrollTo(0, 0);
   }, [slug]);
 
@@ -24,9 +24,9 @@ export default function ProductDetailPage() {
     return (
       <main className="not-found">
         <h1>404</h1>
-        <p>Piece not found.</p>
+        <p>{t.pdp.notFoundTitle}</p>
         <Link to="/shop" className="btn-solid-black" style={{ maxWidth: 220 }}>
-          BACK TO SHOP
+          {t.pdp.backToShop}
         </Link>
       </main>
     );
@@ -42,7 +42,7 @@ export default function ProductDetailPage() {
       <div className="pdp__split">
         <div className="pdp__gallery">
           <div className="pdp__main-media">
-            <img src={gallery[activeImage]} alt={product.name} />
+            <img src={gallery[activeImage]} alt={product.name[lang]} />
           </div>
           {gallery.length > 1 && (
             <div className="pdp__thumbs">
@@ -64,54 +64,57 @@ export default function ProductDetailPage() {
         </div>
 
         <div className="pdp__info">
-          <span className="pdp__category">{product.category}</span>
-          <h1 className="pdp__title">{product.name}</h1>
+          <span className="pdp__category">{product.category[lang]}</span>
+          <h1 className="pdp__title">{product.name[lang]}</h1>
           <div className="pdp__price">
-            {formatPrice(product.priceUSD, currency)}
+            {formatPrice(product.priceEUR, currency)}
           </div>
-          <p className="pdp__tagline">{product.tagline}</p>
+          <p className="pdp__tagline">{product.tagline[lang]}</p>
 
           <div className="pdp__actions">
             <button
               type="button"
               className="btn-solid-black"
-              onClick={() => addToCart(product, monogram.trim())}
+              onClick={() => addToCart(product, note.trim())}
             >
-              ADD TO CART
+              {t.pdp.addToCart}
             </button>
             <button
               type="button"
               className="btn-outline-black"
               onClick={() => setShowPersonalize((v) => !v)}
             >
-              PERSONALIZE
+              {t.pdp.personalize}
             </button>
 
             {showPersonalize && (
               <input
+                id="pdp-note"
+                name="personalization"
                 type="text"
-                maxLength={4}
-                placeholder="Enter up to 4 monogram initials (optional)"
+                maxLength={40}
+                placeholder={t.pdp.notePlaceholder}
                 className="pdp__personalize-input"
-                value={monogram}
-                onChange={(e) => setMonogram(e.target.value.toUpperCase())}
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
               />
             )}
           </div>
 
           <ul className="pdp__bullets">
-            {product.details.map((detail, idx) => (
+            {product.details[lang].map((detail, idx) => (
               <li key={idx}>{detail}</li>
             ))}
           </ul>
 
-          <p className="pdp__desc">{product.description}</p>
+          <p className="pdp__desc">{product.description[lang]}</p>
 
           <div className="pdp__guarantees">
-            <div className="pdp__guarantee">HASSLE-FREE RETURNS</div>
-            <div className="pdp__guarantee">GENUINE PRODUCT GUARANTEED</div>
-            <div className="pdp__guarantee">FREE SHIPPING</div>
-            <div className="pdp__guarantee">LOWEST PRICES GUARANTEED!</div>
+            {t.pdp.guarantees.map((g, idx) => (
+              <div className="pdp__guarantee" key={idx}>
+                {g}
+              </div>
+            ))}
           </div>
         </div>
       </div>

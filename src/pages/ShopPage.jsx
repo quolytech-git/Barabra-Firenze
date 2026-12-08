@@ -1,58 +1,53 @@
 import { useState, useMemo } from 'react';
 import { SlidersHorizontal } from 'lucide-react';
-import { PRODUCTS } from '../data/products';
+import {
+  PRODUCTS,
+  CATEGORY_KEYS,
+  CATEGORY_LABELS,
+} from '../data/products';
+import { useStore } from '../context/StoreContext';
 import ProductCard from '../components/ProductCard';
 import ActionRowsSection from '../components/ActionRowsSection';
 import './Pages.css';
 
-const CATEGORIES = ['All', 'Handbag', 'Shoulder Bag', 'Crossbody', 'On Sale'];
-const SORT_OPTIONS = [
-  'Relevance',
-  'A-Z',
-  'Z-A',
-  'Price (lowest first)',
-  'Price (highest first)',
-  'Newest',
-  'Best Selling',
-];
-
 export default function ShopPage() {
+  const { lang, t } = useStore();
   const [showFilters, setShowFilters] = useState(false);
-  const [category, setCategory] = useState('All');
-  const [sortBy, setSortBy] = useState('Relevance');
+  const [categoryKey, setCategoryKey] = useState('all');
+  const [sortBy, setSortBy] = useState('relevance');
 
   const items = useMemo(() => {
     let list = [...PRODUCTS];
-    if (category === 'On Sale') {
+    if (categoryKey === 'sale') {
       list = list.filter((p) => p.onSale);
-    } else if (category !== 'All') {
-      list = list.filter((p) => p.category === category);
+    } else if (categoryKey !== 'all') {
+      list = list.filter((p) => p.categoryKey === categoryKey);
     }
 
     switch (sortBy) {
-      case 'A-Z':
-        list.sort((a, b) => a.name.localeCompare(b.name));
+      case 'az':
+        list.sort((a, b) => a.name[lang].localeCompare(b.name[lang]));
         break;
-      case 'Z-A':
-        list.sort((a, b) => b.name.localeCompare(a.name));
+      case 'za':
+        list.sort((a, b) => b.name[lang].localeCompare(a.name[lang]));
         break;
-      case 'Price (lowest first)':
-        list.sort((a, b) => a.priceUSD - b.priceUSD);
+      case 'lowHigh':
+        list.sort((a, b) => a.priceEUR - b.priceEUR);
         break;
-      case 'Price (highest first)':
-        list.sort((a, b) => b.priceUSD - a.priceUSD);
+      case 'highLow':
+        list.sort((a, b) => b.priceEUR - a.priceEUR);
         break;
-      case 'Best Selling':
+      case 'best':
         list.sort((a, b) => Number(b.isBestSeller) - Number(a.isBestSeller));
         break;
-      case 'Newest':
+      case 'newest':
         list.sort((a, b) => Number(b.isNewArrival) - Number(a.isNewArrival));
         break;
       default:
         break;
     }
     return list;
-  }, [category, sortBy]);
+  }, [categoryKey, sortBy, lang]);
 
   return (
     <main className="shop-page">
@@ -66,18 +61,20 @@ export default function ShopPage() {
             onClick={() => setShowFilters((s) => !s)}
           >
             <SlidersHorizontal size={14} />
-            FILTER
+            {t.shop.filter}
           </button>
 
           <select
+            id="shop-sort"
+            name="sort"
             aria-label="Sort products"
             className="shop-toolbar__sort"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
           >
-            {SORT_OPTIONS.map((opt) => (
-              <option key={opt} value={opt}>
-                Sort by: {opt}
+            {Object.entries(t.shop.sortOptions).map(([key, label]) => (
+              <option key={key} value={key}>
+                {t.shop.sortPrefix}: {label}
               </option>
             ))}
           </select>
@@ -85,16 +82,16 @@ export default function ShopPage() {
 
         {showFilters && (
           <div className="shop-toolbar__filters">
-            {CATEGORIES.map((cat) => (
+            {CATEGORY_KEYS.map((key) => (
               <button
                 type="button"
-                key={cat}
+                key={key}
                 className={`shop-chip ${
-                  category === cat ? 'shop-chip--active' : ''
+                  categoryKey === key ? 'shop-chip--active' : ''
                 }`}
-                onClick={() => setCategory(cat)}
+                onClick={() => setCategoryKey(key)}
               >
-                {cat}
+                {CATEGORY_LABELS[lang][key]}
               </button>
             ))}
           </div>
