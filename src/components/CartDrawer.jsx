@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
@@ -18,7 +18,6 @@ export default function CartDrawer() {
     updateQty,
     removeFromCart,
   } = useStore();
-  const [checkedOut, setCheckedOut] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -152,9 +151,12 @@ export default function CartDrawer() {
                   <button
                     type="button"
                     className="btn-solid-black"
-                    onClick={() => setCheckedOut(true)}
+                    onClick={() => {
+                      setIsCartOpen(false);
+                      navigate('/checkout');
+                    }}
                   >
-                    {checkedOut ? t.overlays.orderSent : t.overlays.checkout}
+                    {t.overlays.checkout}
                   </button>
                 </div>
               </>

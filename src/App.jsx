@@ -13,6 +13,8 @@ import ShopPage from './pages/ShopPage';
 import ProductDetailPage from './pages/ProductDetailPage';
 import OurStoryPage from './pages/OurStoryPage';
 import ContactPage from './pages/ContactPage';
+import CheckoutPage from './pages/CheckoutPage';
+import OrderSuccessPage from './pages/OrderSuccessPage';
 import LegalPage from './pages/LegalPage';
 import NotFoundPage from './pages/NotFoundPage';
 
@@ -43,6 +45,8 @@ export default function App() {
           <Route path="/shop/:slug" element={<ProductDetailPage />} />
           <Route path="/ourstory" element={<OurStoryPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/checkout" element={<CheckoutPage />} />
+          <Route path="/order-confirmed" element={<OrderSuccessPage />} />
           <Route
             path="/legal/shipping"
             element={<LegalPage type="shipping" />}

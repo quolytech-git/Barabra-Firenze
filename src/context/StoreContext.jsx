@@ -8,6 +8,7 @@ export function StoreProvider({ children }) {
   const [lang, setLang] = useState('en'); // 'en' | 'sq'
   const [currency, setCurrency] = useState(CURRENCIES[0]); // ALL L default
   const [cart, setCart] = useState([]);
+  const [lastOrder, setLastOrder] = useState(null);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [cursorVariant, setCursorVariant] = useState('default'); // 'default' | 'view' | 'read'
@@ -48,6 +49,10 @@ export function StoreProvider({ children }) {
     );
   }, []);
 
+  const clearCart = useCallback(() => {
+    setCart([]);
+  }, []);
+
   const cartCount = useMemo(
     () => cart.reduce((sum, item) => sum + item.qty, 0),
     [cart]
@@ -73,6 +78,9 @@ export function StoreProvider({ children }) {
       addToCart,
       removeFromCart,
       updateQty,
+      clearCart,
+      lastOrder,
+      setLastOrder,
       cartCount,
       cartSubtotalEUR,
       isCartOpen,
@@ -90,6 +98,9 @@ export function StoreProvider({ children }) {
       addToCart,
       removeFromCart,
       updateQty,
+      clearCart,
+      lastOrder,
+      setLastOrder,
       cartCount,
       cartSubtotalEUR,
       isCartOpen,
