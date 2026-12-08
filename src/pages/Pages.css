@@ -418,3 +418,14 @@
     position: static;
   }
 }
+
+@media (max-width: 480px) {
+  .pdp__guarantees {
+    grid-template-columns: 1fr;
+  }
+  .shop-toolbar__sort,
+  .shop-toolbar__filter-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

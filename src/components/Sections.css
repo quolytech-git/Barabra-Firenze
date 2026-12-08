@@ -54,8 +54,8 @@
 .hero {
   position: relative;
   width: 100%;
-  height: calc(100vh - 96px);
-  min-height: 540px;
+  height: calc(100svh - 96px);
+  min-height: 480px;
   max-height: 920px;
   overflow: hidden;
   background-color: #111;
