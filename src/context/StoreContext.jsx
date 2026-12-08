@@ -1,14 +1,18 @@
 import { createContext, useContext, useState, useMemo, useCallback } from 'react';
 import { CURRENCIES } from '../data/products';
+import { TRANSLATIONS } from '../data/translations';
 
 const StoreContext = createContext(null);
 
 export function StoreProvider({ children }) {
-  const [currency, setCurrency] = useState(CURRENCIES[0]);
+  const [lang, setLang] = useState('en'); // 'en' | 'sq'
+  const [currency, setCurrency] = useState(CURRENCIES[0]); // ALL L default
   const [cart, setCart] = useState([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [cursorVariant, setCursorVariant] = useState('default'); // 'default' | 'view' | 'read'
+
+  const t = useMemo(() => TRANSLATIONS[lang] || TRANSLATIONS.en, [lang]);
 
   const addToCart = useCallback((product, personalization = '') => {
     setCart((prev) => {
@@ -49,10 +53,10 @@ export function StoreProvider({ children }) {
     [cart]
   );
 
-  const cartSubtotalUSD = useMemo(
+  const cartSubtotalEUR = useMemo(
     () =>
       cart.reduce(
-        (sum, item) => sum + item.product.priceUSD * item.qty,
+        (sum, item) => sum + item.product.priceEUR * item.qty,
         0
       ),
     [cart]
@@ -60,6 +64,9 @@ export function StoreProvider({ children }) {
 
   const value = useMemo(
     () => ({
+      lang,
+      setLang,
+      t,
       currency,
       setCurrency,
       cart,
@@ -67,7 +74,7 @@ export function StoreProvider({ children }) {
       removeFromCart,
       updateQty,
       cartCount,
-      cartSubtotalUSD,
+      cartSubtotalEUR,
       isCartOpen,
       setIsCartOpen,
       isSearchOpen,
@@ -76,13 +83,15 @@ export function StoreProvider({ children }) {
       setCursorVariant,
     }),
     [
+      lang,
+      t,
       currency,
       cart,
       addToCart,
       removeFromCart,
       updateQty,
       cartCount,
-      cartSubtotalUSD,
+      cartSubtotalEUR,
       isCartOpen,
       isSearchOpen,
       cursorVariant,
