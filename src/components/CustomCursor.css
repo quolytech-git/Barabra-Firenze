@@ -1,0 +1,45 @@
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0;
+  will-change: transform, width, height;
+}
+
+.custom-cursor--default {
+  width: 12px;
+  height: 12px;
+  background-color: #ffffff;
+  mix-blend-mode: difference;
+}
+
+.custom-cursor--view {
+  width: 68px;
+  height: 68px;
+  background-color: #000000;
+  color: #ffffff;
+  mix-blend-mode: difference;
+}
+
+.custom-cursor--read {
+  width: 68px;
+  height: 68px;
+  background-color: #000000;
+  color: #ffffff;
+  mix-blend-mode: normal;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.custom-cursor__label {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+  user-select: none;
+}
