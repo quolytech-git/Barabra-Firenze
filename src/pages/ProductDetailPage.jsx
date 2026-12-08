@@ -12,11 +12,15 @@ export default function ProductDetailPage() {
   const [activeImage, setActiveImage] = useState(0);
   const [showPersonalize, setShowPersonalize] = useState(false);
   const [note, setNote] = useState('');
+  const [notifyContact, setNotifyContact] = useState('');
+  const [notifySent, setNotifySent] = useState(false);
 
   useEffect(() => {
     setActiveImage(0);
     setShowPersonalize(false);
     setNote('');
+    setNotifyContact('');
+    setNotifySent(false);
     window.scrollTo(0, 0);
   }, [slug]);
 
@@ -64,42 +68,71 @@ export default function ProductDetailPage() {
         </div>
 
         <div className="pdp__info">
-          <span className="pdp__category">{product.category[lang]}</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <span className="pdp__category">{product.category[lang]}</span>
+            {product.inStock === false && (
+              <span className="pdp__sold-out-pill">{t.soldOut}</span>
+            )}
+          </div>
           <h1 className="pdp__title">{product.name[lang]}</h1>
           <div className="pdp__price">
             {formatPrice(product.priceEUR, currency)}
           </div>
           <p className="pdp__tagline">{product.tagline[lang]}</p>
 
-          <div className="pdp__actions">
-            <button
-              type="button"
-              className="btn-solid-black"
-              onClick={() => addToCart(product, note.trim())}
+          {product.inStock === false ? (
+            <form
+              className="pdp__actions"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (notifyContact.trim()) setNotifySent(true);
+              }}
             >
-              {t.pdp.addToCart}
-            </button>
-            <button
-              type="button"
-              className="btn-outline-black"
-              onClick={() => setShowPersonalize((v) => !v)}
-            >
-              {t.pdp.personalize}
-            </button>
-
-            {showPersonalize && (
               <input
-                id="pdp-note"
-                name="personalization"
+                id="pdp-notify"
+                name="notify"
                 type="text"
-                maxLength={40}
-                placeholder={t.pdp.notePlaceholder}
+                required
+                placeholder={t.notifyPlaceholder}
                 className="pdp__personalize-input"
-                value={note}
-                onChange={(e) => setNote(e.target.value)}
+                value={notifyContact}
+                onChange={(e) => setNotifyContact(e.target.value)}
               />
-            )}
-          </div>
+              <button type="submit" className="btn-solid-black">
+                {notifySent ? t.notifySent : t.notifyBtn}
+              </button>
+            </form>
+          ) : (
+            <div className="pdp__actions">
+              <button
+                type="button"
+                className="btn-solid-black"
+                onClick={() => addToCart(product, note.trim())}
+              >
+                {t.pdp.addToCart}
+              </button>
+              <button
+                type="button"
+                className="btn-outline-black"
+                onClick={() => setShowPersonalize((v) => !v)}
+              >
+                {t.pdp.personalize}
+              </button>
+
+              {showPersonalize && (
+                <input
+                  id="pdp-note"
+                  name="personalization"
+                  type="text"
+                  maxLength={40}
+                  placeholder={t.pdp.notePlaceholder}
+                  className="pdp__personalize-input"
+                  value={note}
+                  onChange={(e) => setNote(e.target.value)}
+                />
+              )}
+            </div>
+          )}
 
           <ul className="pdp__bullets">
             {product.details[lang].map((detail, idx) => (

@@ -147,6 +147,16 @@
   color: var(--text-muted);
 }
 
+.pdp__sold-out-pill {
+  background-color: var(--bg-dark);
+  color: var(--text-inverse);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+}
+
 .pdp__title {
   font-family: var(--font-display);
   font-size: clamp(32px, 4vw, 52px);

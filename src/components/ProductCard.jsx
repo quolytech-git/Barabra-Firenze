@@ -5,7 +5,8 @@ import { useStore } from '../context/StoreContext';
 import './ProductCard.css';
 
 export default function ProductCard({ product, index = 0 }) {
-  const { lang, currency } = useStore();
+  const { lang, t, currency } = useStore();
+  const isOutOfStock = product.inStock === false;
 
   return (
     <motion.div
@@ -20,9 +21,12 @@ export default function ProductCard({ product, index = 0 }) {
     >
       <Link
         to={`/shop/${product.slug}`}
-        className="product-card"
+        className={`product-card ${isOutOfStock ? 'product-card--sold-out' : ''}`}
         data-cursor="view"
       >
+        {isOutOfStock && (
+          <span className="product-card__badge">{t.soldOut}</span>
+        )}
         <div className="product-card__media">
           <img
             src={product.image}
