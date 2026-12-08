@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { StoreProvider } from './context/StoreContext';
+import LoadingScreen from './components/LoadingScreen';
 import CustomCursor from './components/CustomCursor';
 import Navbar from './components/Navbar';
 import SearchModal from './components/SearchModal';
@@ -28,6 +29,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <StoreProvider>
+        <LoadingScreen />
         <ScrollToTop />
         <CustomCursor />
         <Navbar />
