@@ -193,10 +193,18 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
+  width: 100%;
   font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
+}
+
+.navbar__mobile-row .navbar__currency {
+  border: 1px solid var(--border-light);
+  padding: 6px 12px;
+  background-color: var(--bg-page);
 }
 
 @media (max-width: 900px) {
