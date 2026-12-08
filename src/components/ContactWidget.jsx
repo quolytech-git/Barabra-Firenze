@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   MessageCircle,
   Phone,
-  Instagram,
+  AtSign,
   Mail,
   ArrowUpRight,
   X,
@@ -68,7 +68,7 @@ export default function ContactWidget() {
                 className="contact-widget__item"
               >
                 <span className="contact-widget__item-left">
-                  <Instagram size={15} />
+                  <AtSign size={15} />
                   <span>{t.contactWidget.instagram}</span>
                 </span>
                 <ArrowUpRight size={14} />
