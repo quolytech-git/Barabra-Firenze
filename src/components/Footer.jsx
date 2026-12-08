@@ -245,7 +245,9 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>{t.footer.copyright}</span>
+          <span>
+            {t.footer.copyright} · {t.loadingCredit}
+          </span>
           <div className="footer-bottom__links">
             <Link to="/legal/privacy-policy">{t.footer.privacyLink}</Link>
             <Link to="/legal/terms-and-conditions">{t.footer.terms}</Link>

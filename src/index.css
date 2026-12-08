@@ -78,6 +78,11 @@ button {
   background: none;
   border: none;
   cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+button:active {
+  transform: scale(0.98);
 }
 
 .display-font {
