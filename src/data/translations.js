@@ -1,6 +1,40 @@
 export const TRANSLATIONS = {
   en: {
     brandName: 'BARBARA FIRENZE',
+    loadingCredit: 'Made by QuolyTech',
+    videoSection: {
+      eyebrow: 'IN MOTION · TIRANA',
+      title: 'INSIDE THE BOUTIQUE',
+      subtitle:
+        'Daily arrivals, coordinated outfits, and home textiles curated at Rruga Hoxha Tahsim.',
+      cta: 'EXPLORE CATALOG',
+    },
+    highlightCards: [
+      {
+        tag: '01 / LOGISTICS',
+        title: '48H DELIVERY',
+        desc: 'Fast nationwide courier delivery across every city in Albania.',
+      },
+      {
+        tag: '02 / PAYMENTS',
+        title: 'CASH & TRANSFER',
+        desc: 'Pay in cash on delivery, in-store, or via bank transfer.',
+      },
+      {
+        tag: '03 / CATALOG',
+        title: '4,300+ LOOKS',
+        desc: 'Continuously updated on @barbara_firenze with multi-angle photos.',
+      },
+      {
+        tag: '04 / BOUTIQUE',
+        title: 'HOXHA TAHSIM',
+        desc: 'Visit our physical storefront in Tirana or order via WhatsApp.',
+      },
+    ],
+    soldOut: 'OUT OF STOCK',
+    notifyBtn: 'NOTIFY ME WHEN BACK IN STOCK',
+    notifyPlaceholder: 'Phone or email for restock alert',
+    notifySent: 'WE WILL NOTIFY YOU ON RESTOCK',
     announcements: [
       'RRUGA HOXHA TAHSIM, TIRANA',
       '48-HOUR DELIVERY ACROSS ALBANIA',
@@ -200,6 +234,40 @@ export const TRANSLATIONS = {
   },
   sq: {
     brandName: 'BARBARA FIRENZE',
+    loadingCredit: 'Made by QuolyTech',
+    videoSection: {
+      eyebrow: 'NË LËVIZJE · TIRANË',
+      title: 'BRENDA BOUTIQUE',
+      subtitle:
+        'Prurje të reja çdo ditë, komplete të koordinuara dhe tekstile shtëpie në Rrugën Hoxha Tahsim.',
+      cta: 'SHIKO KATALOGUN',
+    },
+    highlightCards: [
+      {
+        tag: '01 / DËRGESA',
+        title: '48 ORË NË SHQIPËRI',
+        desc: 'Dërgesë e shpejtë me korrier në çdo qytet të Shqipërisë.',
+      },
+      {
+        tag: '02 / PAGESA',
+        title: 'CASH & TRANSFERTË',
+        desc: 'Paguaj me para në dorë në dorëzim, në dyqan ose me transfertë bankare.',
+      },
+      {
+        tag: '03 / KATALOGU',
+        title: '4,300+ POSTIME',
+        desc: 'Përditësime të vazhdueshme në @barbara_firenze me foto nga disa kënde.',
+      },
+      {
+        tag: '04 / DYQANI',
+        title: 'HOXHA TAHSIM',
+        desc: 'Na vizitoni në dyqanin fizik në Tiranë ose porositni në WhatsApp.',
+      },
+    ],
+    soldOut: 'JASHTË STOKUT',
+    notifyBtn: 'MË NJOFTO KUR TË VIJË NË STOK',
+    notifyPlaceholder: 'Telefoni ose email për njoftim',
+    notifySent: 'DO T’JU NJOFTOJMË SAPO TË RIKTHEHET',
     announcements: [
       'RRUGA HOXHA TAHSIM, TIRANË',
       'DËRGESË BRENDA 48 ORËVE NË SHQIPËRI',
