@@ -71,6 +71,9 @@ export default function Navbar() {
             <Link to="/ourstory" className="navbar__link">
               {t.nav.ourStory}
             </Link>
+            <Link to="/contact" className="navbar__link">
+              {t.nav.contact}
+            </Link>
           </nav>
 
           <button
